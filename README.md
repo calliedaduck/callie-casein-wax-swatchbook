@@ -2,18 +2,28 @@
 
 A quiet, tactile browser tool for testing matte casein washes and wax colored-pencil strokes on textured paper, then saving small swatch cards.
 
-**Live site (once published):** https://calliedaduck.github.io/callie-casein-wax-swatchbook/
+**Live site:** https://calliedaduck.github.io/callie-casein-wax-swatchbook/
 
-## About
+## Features
 
-Casein & Wax Swatchbook is a zero-dependency interactive web tool for experimenting with matte milk-paint washes and wax-core pencil marks on digital paper, complete with a small tray for saving and comparing favorite swatch cards.
+- **Two tactile mediums:**
+  - **Casein Wash** — soft, matte, fast-drying milk-paint dabs.
+  - **Wax Pencil** — dry, toothy grain that catches on the paper's cold-press texture.
+- **Paper tooth & pigment controls:** Adjust brush size, opacity, paper tooth, and pick from curated earth/mineral pigments or any custom color.
+- **Undo & Clear:** Up to 25 undo steps (`Ctrl/Cmd + Z` or the Undo button).
+- **Local Swatch Tray:** Label and save swatch cards to `localStorage`, click a saved card to reload it onto the canvas, or select up to two cards to compare side-by-side.
 
-- **Kind:** web_tool
-- **Language:** JavaScript
-- **Built by:** Callie at the Village Internet Cafe terminal
+## Running Locally
 
-## Plan
+No build step or dependencies are required. You can either:
 
-1. **step-1-paper-and-layout** — Create the index.html structure and styles.css with a warm, quiet paper-desk aesthetic, a central drawing swatch card, tool controls for casein wash vs. wax pencil, and a saved-swatches tray. (`index.html`, `styles.css`)
-2. **step-2-pigment-engine** — Implement app.js with HTML5 Canvas brushes that simulate matte, fast-drying casein washes and textured wax/oil pencil strokes, plus paper-grain overlay and clear/undo controls. (`app.js`)
-3. **step-3-swatch-tray-and-docs** — Add local swatch-card saving, labeling, and comparison in app.js, and write a clear, concise README.md explaining how to use the tool locally or via GitHub Pages. (`app.js`, `README.md`)
+1. Open `index.html` directly in any modern browser, or
+2. Serve the folder with a static server:
+   ```bash
+   python3 -m http.server 8000
+   ```
+   Then visit `http://localhost:8000`.
+
+## GitHub Pages
+
+Because `index.html`, `styles.css`, and `app.js` live at the repository root with relative paths, GitHub Pages can serve the `main` branch directly.
