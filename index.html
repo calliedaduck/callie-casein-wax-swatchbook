@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casein &amp; Wax Swatchbook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="desk-shell">
+    <header class="desk-header">
+      <div class="title-block">
+        <h1>Casein &amp; Wax Swatchbook</h1>
+        <p class="subtitle">Matte milk-paint washes &amp; wax-core pencil tests on toothy paper</p>
+      </div>
+      <div class="desk-meta" aria-live="polite">
+        <span id="active-medium-readout" class="status-pill">Casein Wash</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="tool-panel" aria-label="Drawing tools">
+        <section class="control-group">
+          <h2 class="control-heading">Medium</h2>
+          <div class="medium-toggle" role="radiogroup" aria-label="Select medium">
+            <button type="button" class="medium-btn is-active" data-medium="casein" aria-pressed="true">
+              <span class="medium-name">Casein Wash</span>
+              <span class="medium-note">Matte, fast-drying</span>
+            </button>
+            <button type="button" class="medium-btn" data-medium="wax" aria-pressed="false">
+              <span class="medium-name">Wax Pencil</span>
+              <span class="medium-note">Dry, toothy grain</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2 class="control-heading">Pigment</h2>
+          <div id="pigment-palette" class="pigment-grid" role="radiogroup" aria-label="Pigment swatches">
+            <button type="button" class="pigment-chip is-active" data-color="#3b352f" style="--swatch: #3b352f" aria-label="Bone Black" title="Bone Black"></button>
+            <button type="button" class="pigment-chip" data-color="#7a5438" style="--swatch: #7a5438" aria-label="Raw Umber" title="Raw Umber"></button>
+            <button type="button" class="pigment-chip" data-color="#c58f3c" style="--swatch: #c58f3c" aria-label="Yellow Ochre" title="Yellow Ochre"></button>
+            <button type="button" class="pigment-chip" data-color="#b35a42" style="--swatch: #b35a42" aria-label="Terracotta" title="Terracotta"></button>
+            <button type="button" class="pigment-chip" data-color="#596e52" style="--swatch: #596e52" aria-label="Sap Green" title="Sap Green"></button>
+            <button type="button" class="pigment-chip" data-color="#46586b" style="--swatch: #46586b" aria-label="Payne's Grey" title="Payne's Grey"></button>
+            <button type="button" class="pigment-chip" data-color="#3a5280" style="--swatch: #3a5280" aria-label="Ultramarine" title="Ultramarine"></button>
+            <button type="button" class="pigment-chip" data-color="#ede7da" style="--swatch: #ede7da" aria-label="Chalk White" title="Chalk White"></button>
+          </div>
+          <div class="custom-color-row">
+            <label for="custom-color">Custom</label>
+            <input type="color" id="custom-color" value="#3b352f" aria-label="Custom pigment color">
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2 class="control-heading">Stroke</h2>
+          <div class="slider-field">
+            <div class="slider-label">
+              <label for="brush-size">Size</label>
+              <output id="brush-size-value" for="brush-size">18px</output>
+            </div>
+            <input type="range" id="brush-size" min="2" max="64" value="18">
+          </div>
+          <div class="slider-field">
+            <div class="slider-label">
+              <label for="brush-opacity">Load / Pressure</label>
+              <output id="brush-opacity-value" for="brush-opacity">72%</output>
+            </div>
+            <input type="range" id="brush-opacity" min="10" max="100" value="72">
+          </div>
+          <div class="slider-field">
+            <div class="slider-label">
+              <label for="paper-tooth">Paper Tooth</label>
+              <output id="paper-tooth-value" for="paper-tooth">45%</output>
+            </div>
+            <input type="range" id="paper-tooth" min="0" max="100" value="45">
+          </div>
+        </section>
+
+        <section class="control-group action-group">
+          <div class="action-row">
+            <button type="button" id="undo-btn" class="btn-secondary">Undo</button>
+            <button type="button" id="clear-btn" class="btn-secondary">Clear Card</button>
+          </div>
+          <div class="save-box">
+            <label for="swatch-label" class="sr-only">Swatch label</label>
+            <input type="text" id="swatch-label" maxlength="40" placeholder="Note (e.g. Ochre over umber)">
+            <button type="button" id="save-swatch-btn" class="btn-primary">Save Swatch</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="card-stage" aria-label="Active swatch card">
+        <div class="paper-card">
+          <div class="canvas-wrap">
+            <canvas id="swatch-canvas" width="720" height="520" aria-label="Drawing swatch card"></canvas>
+          </div>
+          <div class="card-footer">
+            <span class="card-spec">300gsm Cold-Press Rag</span>
+            <span id="card-coords" class="card-spec">Ready</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="swatch-tray-section" aria-label="Saved swatches">
+      <div class="tray-header">
+        <h2>Saved Swatch Tray</h2>
+        <span id="tray-count" class="tray-count">0 cards</span>
+      </div>
+      <div id="swatch-tray" class="swatch-tray">
+        <p class="tray-empty">No saved swatches yet. Test a wash or pencil stroke and save a card.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
